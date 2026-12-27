@@ -18,7 +18,7 @@ int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
 					for(j = i + 1; j < n; j++)
 						s -= mat->data[i][j] * x->data[j][0];
 
-					if(mat->data[i][j] == 0.)
+					if(mat->data[i][i] == 0.)
 						return 1;
 
 					x->data[i][0] = s / mat->data[i][i];
