@@ -12,30 +12,26 @@ int eliminate (Matrix *mat, Matrix *b){
 	double m;
 	
 	for (int k = 0; k < n; k++){
+
+		int max = k;
+		for (int i = k + 1; i < n; i++){
+			if (fabs(mat->data[i][k]) > fabs(mat->data[max][k])){
+				max = i;
+			}
+		}
 		
-		int p =k;
-		double najw = fabs(mat->data[k][k]);
-		for(int w = k + 1; w <n; w++){
-			if(fabs(mat->data[w][k]) > najw){
-				najw = fabs(mat->data[w][k]);
+		double *tmp = mat->data[k];
+		mat->data[k] = mat->data[max];
+		mat->data[max] = tmp;
 
-				p = w;
-			}
-		}
+		tmp = b->data[k];
+		b->data[k] = b->data[max];
+		b->data[max] = tmp;
+		
+		
+		
+		if (mat->data[k][k] == 0) {
 
-		if(p != k){
-			double pom;
-			for(j = 0; j < n; j++){
-				pom = mat->data[k][j];
-				mat->data[k][j] = mat->data[p][j];
-				mat->data[p][j] = pom;
-			}
-			pom = b->data[k][0];
-			b->data[k][0] = b->data[p][0];
-			b->data[p][0] = pom;
-		}
-
-				if (mat->data[k][k] == 0) {
 			return 1;
 		}
 		
